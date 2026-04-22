@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Nimet Nil için doğum günü — anılar, mesajlar ve küçük hediyeler."/>
+  <meta name="theme-color" content="#F3EBD8"/>
+  <meta property="og:title" content="Doğum Günün Kutlu Olsun 🌸"/>
+  <meta property="og:description" content="Begüm'den Nil'e — anılar ve mesajlar."/>
+  <meta property="og:type" content="website"/>
+  <title>Doğum Günün Kutlu Olsun 🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&family=Great+Vibes&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --rose:#F297A0;--blush:#F9D0CE;--sage:#B6BB79;--cream:#F3EBD8;--black:#1a1410;--white:#ffffff;
+      --rose-deep:#e07880;--sage-soft:#d4d899;--sage-dark:#d6da81;--blush-mid:#f0a8a4;
+      --cream-dark:#e8dcc5;--text-soft:rgba(26,20,16,0.50);--text-mute:rgba(26,20,16,0.35);
+    }
+    html{scroll-behavior:smooth;}
+    body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--black);overflow-x:hidden;}
+    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.7;}
+    #confetti-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;}
+    section{min-height:100vh;width:100%;position:relative;}
+    #hero{background:linear-gradient(155deg,var(--cream) 0%,var(--blush) 38%,var(--rose) 65%,var(--sage-soft) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 2rem 5rem;overflow:hidden;}
+    .blob{position:absolute;border-radius:50%;filter:blur(72px);pointer-events:none;opacity:0.5;}
+    .b1{width:560px;height:560px;background:var(--sage-soft);top:-170px;right:-190px;}
+    .b2{width:420px;height:420px;background:var(--blush);bottom:-110px;left:-150px;}
+    .b3{width:260px;height:260px;background:var(--white);top:30%;left:5%;opacity:0.3;}
+    .hero-eyebrow{font-family:'Jost',sans-serif;font-weight:300;font-size:0.72rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--black);opacity:0.5;margin-bottom:1.6rem;animation:fadeUp 0.8s ease both;}
+    .hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(4rem,11vw,10rem);font-weight:300;line-height:0.9;letter-spacing:-0.01em;color:var(--black);animation:fadeUp 0.8s 0.1s ease both;position:relative;z-index:1;}
+    .hero-title .cursive-word{font-style:italic;font-weight:300;color:var(--black);}
+    .hero-title .handwriting-word{font-family:'Great Vibes',cursive;font-size:clamp(3rem,8vw,7.5rem);color:var(--black);-webkit-text-stroke:0;opacity:0.82;display:block;line-height:1.2;margin-top:0.2em;}
+    .hero-name{font-family:'Great Vibes',cursive;font-size:clamp(2.5rem,7vw,6rem);color:var(--black);opacity:0.7;line-height:1;animation:fadeUp 0.8s 0.2s ease both;}
+    .hero-divider{display:flex;align-items:center;gap:1.2rem;margin:2.2rem auto;width:240px;animation:fadeUp 0.8s 0.3s ease both;}
+    .hero-divider::before,.hero-divider::after{content:'';flex:1;height:1px;background:rgba(26,20,16,0.2);}
+    .hero-divider span{font-size:1rem;opacity:0.4;}
+    .hero-sub{font-weight:300;font-size:1rem;max-width:420px;line-height:1.85;opacity:0.65;animation:fadeUp 0.8s 0.35s ease both;}
+    .hero-cta{margin-top:2.8rem;display:inline-block;padding:0.9rem 2.6rem;border:1.5px solid rgba(26,20,16,0.28);border-radius:50px;font-size:0.78rem;font-weight:400;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;color:var(--black);background:rgba(255,255,255,0.42);backdrop-filter:blur(10px);transition:background 0.3s,border-color 0.3s;animation:fadeUp 0.8s 0.45s ease both;cursor:pointer;}
+    .hero-cta:hover{background:rgba(255,255,255,0.72);border-color:rgba(26,20,16,0.45);}
+    .petal{position:absolute;pointer-events:none;font-size:1.6rem;animation:drift 6s ease-in-out infinite;opacity:0.55;}
+    .p1{top:12%;left:7%;animation-delay:0s;}.p2{top:18%;right:9%;animation-delay:1.2s;font-size:1.2rem;}.p3{bottom:18%;left:10%;animation-delay:2.4s;font-size:1.1rem;}.p4{bottom:25%;right:7%;animation-delay:0.8s;font-size:1.4rem;}.p5{top:45%;left:3%;animation-delay:1.8s;font-size:1rem;}.p6{top:55%;right:4%;animation-delay:3s;font-size:1.3rem;}
+    #memories{background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7rem 2rem;position:relative;overflow:hidden;}
+    #memories::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(242,151,160,0.14) 0%,transparent 70%);top:-150px;left:-150px;pointer-events:none;}
+    #memories::after{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(182,187,121,0.10) 0%,transparent 70%);bottom:-100px;right:-100px;pointer-events:none;}
+    .mem-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;max-width:1100px;width:100%;align-items:center;position:relative;z-index:1;}
+    @media(max-width:768px){.mem-grid{grid-template-columns:1fr;gap:3rem;}}
+    .slideshow-wrap{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 40px 80px rgba(0,0,0,0.55);border:1px solid rgba(242,151,160,0.22);}
+    .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;}.slide.active{opacity:1;}
+    .slide-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+    .slide-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.52) 0%,transparent 52%);z-index:2;}
+    .slide-inner{position:absolute;bottom:0;left:0;right:0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:0.5rem;padding:1.6rem 1.4rem 1.4rem;}
+    .slide-caption-pill{background:rgba(255,255,255,0.16);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.28);border-radius:50px;padding:0.5rem 1.3rem;text-align:center;}
+    .slide-caption-pill .cap-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;font-weight:400;color:var(--white);display:block;margin-bottom:0.1rem;}
+    .slide-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.28);color:var(--white);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:background 0.2s;z-index:10;}
+    .slide-arrow:hover{background:rgba(242,151,160,0.4);border-color:var(--rose);}
+    .sa-l{left:14px;}.sa-r{right:14px;}
+    .slide-counter{position:absolute;top:16px;right:18px;z-index:10;font-family:'Cormorant Garamond',serif;font-size:0.8rem;color:rgba(255,255,255,0.55);font-style:italic;background:rgba(0,0,0,0.28);backdrop-filter:blur(6px);padding:0.22rem 0.7rem;border-radius:50px;border:1px solid rgba(255,255,255,0.12);}
+    .mem-text{color:var(--white);}
+    .mem-eyebrow{font-size:0.7rem;font-weight:300;letter-spacing:0.22em;text-transform:uppercase;color:var(--rose);margin-bottom:1.4rem;display:block;}
+    .mem-text h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:300;line-height:1.25;margin-bottom:1.8rem;}
+    .mem-text h2 em{font-style:italic;color:var(--rose);}
+    .mem-text p{font-weight:300;font-size:0.95rem;line-height:1.9;color:rgba(255,255,255,0.58);margin-bottom:1rem;}
+    .mem-quote{margin-top:2rem;padding:1.5rem 1.8rem;border-left:2px solid var(--rose);background:rgba(242,151,160,0.06);border-radius:0 16px 16px 0;}
+    .mem-quote p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;color:rgba(255,255,255,0.78)!important;line-height:1.7;}
+    .mem-quote .attr{display:block;margin-top:0.7rem;font-family:'Jost',sans-serif;font-size:0.7rem;font-style:normal;letter-spacing:0.12em;text-transform:uppercase;color:var(--sage)!important;opacity:0.8;}
+    #traits{background:linear-gradient(180deg,var(--sage-soft) 0%,var(--sage) 100%);padding:8rem 2rem;display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden;}
+    #traits::before{content:'';position:absolute;width:700px;height:700px;border-radius:50%;background:rgba(255,255,255,0.16);top:-300px;right:-200px;pointer-events:none;}
+    .traits-eyebrow{font-size:0.7rem;font-weight:300;letter-spacing:0.22em;text-transform:uppercase;color:rgba(26,20,16,0.45);margin-bottom:1.2rem;}
+    #traits h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,5vw,4rem);font-weight:300;text-align:center;max-width:640px;line-height:1.15;margin-bottom:4rem;}
+    #traits h2 em{font-style:italic;}
+    .cards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;max-width:1100px;width:100%;position:relative;z-index:1;}
+    @media(max-width:900px){.cards-grid{grid-template-columns:repeat(2,1fr);}}
+    @media(max-width:500px){.cards-grid{grid-template-columns:1fr;}}
+    .card{background:rgba(255,255,255,0.68);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.88);border-radius:24px;overflow:hidden;transition:transform 0.4s cubic-bezier(0.23,1,0.32,1),box-shadow 0.4s;box-shadow:0 8px 32px rgba(0,0,0,0.06);}
+    .card:hover{transform:translateY(-10px);box-shadow:0 24px 60px rgba(0,0,0,0.12);}
+    .card-img{width:100%;aspect-ratio:1;position:relative;overflow:hidden;}
+    .card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s cubic-bezier(0.23,1,0.32,1);}
+    .card:hover .card-img img{transform:scale(1.06);}
+    .card-img-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.7rem;padding:1.2rem;pointer-events:none;}
+    .cif1{background:linear-gradient(135deg,var(--blush),var(--rose));}.cif2{background:linear-gradient(135deg,var(--sage-soft),var(--sage));}.cif3{background:linear-gradient(135deg,var(--cream),var(--cream-dark));}.cif4{background:linear-gradient(135deg,var(--blush),var(--sage-soft));}
+    .card-img img.loaded~.card-img-fallback{display:none;}
+    .card-img-fallback .fallback-icon{font-size:2.4rem;opacity:0.38;}
+    .card-img-fallback .fallback-lbl{font-size:0.63rem;font-weight:300;letter-spacing:0.1em;text-transform:uppercase;background:rgba(255,255,255,0.55);padding:0.22rem 0.7rem;border-radius:50px;color:rgba(26,20,16,0.5);}
+    .card-body{padding:1.4rem 1.3rem 1.5rem;}
+    .card-body h3{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:400;font-style:italic;margin-bottom:0.5rem;color:var(--black);}
+    .card-body p{font-size:0.84rem;font-weight:300;line-height:1.65;color:rgba(26,20,16,0.62);}
+    #gifts{background:var(--cream);padding:8rem 2rem;display:flex;flex-direction:column;align-items:center;min-height:100vh;}
+    .gifts-eyebrow{font-size:0.7rem;font-weight:300;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-soft);margin-bottom:1.2rem;}
+    #gifts h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,5vw,4rem);font-weight:300;text-align:center;line-height:1.15;margin-bottom:1rem;}
+    #gifts h2 em{font-style:italic;color:var(--rose-deep);}
+    .gifts-sub{font-weight:300;font-size:0.95rem;color:var(--text-soft);max-width:440px;text-align:center;line-height:1.8;margin-bottom:4rem;}
+    /* Two-column grid, centered */
+    .gifts-row{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;max-width:760px;width:100%;}
+    @media(max-width:600px){.gifts-row{grid-template-columns:1fr;max-width:400px;}}
+    .gift-package{display:flex;flex-direction:column;}
+    .gift-closed{border:1px solid rgba(26,20,16,0.12);border-radius:16px;background:var(--white);padding:2.4rem 1.8rem 2rem;text-align:center;cursor:pointer;transition:border-color 0.25s,box-shadow 0.25s;}
+    .gift-closed:hover{border-color:rgba(242,151,160,0.55);box-shadow:0 6px 28px rgba(242,151,160,0.14);}
+    .gift-package.opened .gift-closed{display:none;}
+    .gift-number{font-family:'Cormorant Garamond',serif;font-size:0.72rem;font-weight:400;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-mute);margin-bottom:1.6rem;display:block;}
+    .gift-title-closed{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-style:italic;font-weight:300;color:var(--black);margin-bottom:1.8rem;display:block;}
+    .gift-open-btn{display:inline-block;padding:0.6rem 1.6rem;border:1px solid rgba(26,20,16,0.22);border-radius:50px;font-size:0.72rem;font-weight:400;letter-spacing:0.16em;text-transform:uppercase;background:transparent;color:var(--black);cursor:pointer;transition:border-color 0.2s,background 0.2s;}
+    .gift-open-btn:hover{border-color:var(--rose);background:rgba(242,151,160,0.07);}
+    .gift-opened-panel{display:none;border:1px solid rgba(26,20,16,0.12);border-radius:16px;background:var(--white);overflow:hidden;}
+    .gift-package.opened .gift-opened-panel{display:block;}
+    .gift-opened-header{padding:1.2rem 1.6rem 1rem;border-bottom:1px solid rgba(26,20,16,0.07);display:flex;align-items:center;justify-content:space-between;}
+    .gift-opened-title{font-family:'Cormorant Garamond',serif;font-size:1rem;font-style:italic;font-weight:400;color:var(--black);}
+    .gift-opened-label{font-size:0.65rem;font-weight:300;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-mute);}
+    /* PASSWORD GATE */
+    .gift-pw-gate{padding:2rem 1.8rem 2.2rem;border-bottom:1px solid rgba(26,20,16,0.07);text-align:center;}
+    .gift-pw-label{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.95rem;color:var(--text-soft);display:block;margin-bottom:1.2rem;}
+    .gift-pw-row{display:flex;gap:0.6rem;align-items:center;justify-content:center;}
+    .gift-pw-input{flex:1;max-width:200px;padding:0.6rem 1rem;border:1px solid rgba(26,20,16,0.18);border-radius:50px;font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:300;background:var(--cream);color:var(--black);outline:none;transition:border-color 0.2s;}
+    .gift-pw-input:focus{border-color:var(--rose);}
+    .gift-pw-input.error{border-color:#e07880;animation:shake 0.35s ease;}
+    .gift-pw-btn{padding:0.6rem 1.4rem;border:1px solid rgba(26,20,16,0.22);border-radius:50px;font-size:0.72rem;font-weight:400;letter-spacing:0.14em;text-transform:uppercase;background:transparent;color:var(--black);cursor:pointer;transition:border-color 0.2s,background 0.2s;white-space:nowrap;}
+    .gift-pw-btn:hover{border-color:var(--rose);background:rgba(242,151,160,0.07);}
+    .gift-pw-error{font-size:0.72rem;color:#e07880;margin-top:0.7rem;display:none;font-weight:300;}
+    .gift-pw-error.visible{display:block;}
+    .gift-pw-gate.unlocked{display:none;}
+    @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+    /* VERTICAL VIDEO — 9:16 aspect ratio */
+    .gift-video-wrap{width:100%;aspect-ratio:9/16;background:#0a0a0a;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+    .gift-video-wrap video{width:100%;height:100%;object-fit:cover;display:block;}
+    #message{background:var(--black);color:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9rem 2rem;position:relative;overflow:hidden;}
+    .msg-glow{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none;}
+    .mg1{width:500px;height:500px;background:rgba(242,151,160,0.16);top:-150px;left:-100px;}.mg2{width:400px;height:400px;background:rgba(182,187,121,0.09);bottom:-100px;right:-80px;}.mg3{width:300px;height:300px;background:rgba(249,208,206,0.09);top:40%;right:10%;}
+    .msg-eyebrow{font-size:0.7rem;font-weight:300;letter-spacing:0.25em;text-transform:uppercase;color:var(--rose);margin-bottom:2rem;position:relative;z-index:1;}
+    #message h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,7vw,6.5rem);font-weight:300;line-height:1.05;max-width:820px;margin-bottom:3rem;position:relative;z-index:1;}
+    #message h2 em{font-style:italic;color:var(--rose);}
+    #message h2 .green-word{color:var(--sage);}
+    .msg-card{max-width:660px;width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:28px;padding:3rem 3.5rem;margin-bottom:3rem;position:relative;z-index:1;text-align:left;backdrop-filter:blur(10px);}
+    .msg-card::before{content:'\201C';font-family:'Cormorant Garamond',serif;font-size:9rem;color:var(--rose);opacity:0.14;position:absolute;top:-25px;left:18px;line-height:1;pointer-events:none;}
+    .msg-card p{font-weight:300;font-size:0.98rem;line-height:2;color:rgba(255,255,255,0.72);}
+    .msg-card p strong{color:var(--white);font-weight:500;}
+    .msg-card p .pink{color:var(--rose);}
+    .signature{font-family:'Great Vibes',cursive;font-size:2.2rem;color:var(--rose);margin-bottom:3.5rem;position:relative;z-index:1;}
+    .celebrate-btn{position:relative;z-index:1;padding:1.1rem 3rem;background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,0.22);border-radius:50px;font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;transition:background 0.3s,border-color 0.3s,transform 0.2s;backdrop-filter:blur(8px);}
+    .celebrate-btn:hover{background:rgba(242,151,160,0.18);border-color:var(--rose);transform:translateY(-2px);}
+    footer{background:var(--black);border-top:1px solid rgba(255,255,255,0.06);padding:2rem;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.9rem;color:rgba(255,255,255,0.2);}
+    .reveal{opacity:0;transform:translateY(36px);transition:opacity 0.9s ease,transform 0.9s ease;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+    .reveal-delay{transition-delay:0.15s;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes drift{0%,100%{transform:translateY(0) rotate(0deg);}33%{transform:translateY(-14px) rotate(6deg);}66%{transform:translateY(-6px) rotate(-4deg);}}
+  </style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+
+<section id="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <span class="petal p1">🌸</span><span class="petal p2">✨</span><span class="petal p3">🌿</span>
+  <span class="petal p4">🌷</span><span class="petal p5">💫</span><span class="petal p6">🍃</span>
+  <p class="hero-eyebrow">Bugün günlerden Nimet Nil Yanık</p>
+  <h1 class="hero-title">
+    <span class="cursive-word">Doğum Günün</span><br/>
+    <span class="handwriting-word">Kutlu Olsun</span>
+  </h1>
+  <div class="hero-name">balım</div>
+  <div class="hero-divider"><span>✦</span></div>
+  <p class="hero-sub">İyi ki doğmuş, benim bal kızım 🌸</p>
+  <a href="#memories" class="hero-cta">kaydır ↓</a>
+</section>
+
+<section id="memories">
+  <div class="mem-grid reveal">
+    <div class="slideshow-wrap">
+      <div class="slide active"><img class="slide-photo" src="image/img1.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#GloriaJeans</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img2.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">ve bizim Gloria'da özelleri masaya yatırış hızı</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img3.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#Laos</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img4.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Bergama Antik Kentine de gitmedik demeyiz.</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img5.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#PergomonAntikKenti</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img6.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#Leyla</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img7.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Bebeğimi İngiltere'ye göndermeden önceki son kutsal buluşmamız</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img8.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#Kuşadası</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img9.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Birazdan onu Lübbeye götüreceğimden habersiz bana sevgisini gösteren Nil</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img10.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Ve o mistik an, #Lübbeyonline</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img11.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Yine #GloriaJeans</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img12.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Ve bizim sağı solu umursamadan ettiğimiz muhabbetler</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img13.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Mezuniyetime üç saat tren yolculuğuyla gelen bebeğim</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img14.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Ve beraberinde getirdiği papatyalar</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img15.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#TeosAntikKenti</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img16.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">👱🏻‍♀️👩🏻</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img17.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">👱🏻‍♀️👩🏻</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img18.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Fenasal üşüdüğümüz bir andan...</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img19.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Sevimli Hayalet Casper</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img20.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Kardan adam ve minik bebeği</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img21.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Bilardo da ezici üstünlük</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img22.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Maşşalah (En sevdiğim fotoğraflarından biri, kendimi tutuamadım onu da ekledim.)</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img23.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Annemden 'Hani içmeyecektiniz, neden yalan söyledin?' mesajını almadan birkaç saniye öncesi</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img24.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">🖤</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img25.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">İlk konser deneyimimiz</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img26.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#İkiyeonkala</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img27.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">İzmir yolcusu kalmasııınn</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img28.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#İzmir</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img29.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#İzmir</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img30.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#İzmir</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img31.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#İzmir</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img32.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#İzmir</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img33.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Pijama partisi</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img34.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">ve biraz bira</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img35.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Kamera netliği = Kafamızın netliği</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img36.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Arkadaki sınav dershanesi detayı</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img37.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Korana virüs nedeniyle kendi imkanlarımızla oluşturduğumuz mezuniyet kutlamamız</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img38.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#Mezuniyet</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img39.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#Mezuniyet</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img40.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#SınavDershanesi</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img41.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Mahşerin Dört Atlısı</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img42.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Sana içemediğim yarım biramı kitlemeden beş dakika öncesi</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img43.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#Nilkekyapıyor</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img44.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Onca çağırdığımız ruha, aldığımız ouija tahtasına rağmen bir tane bile gelen olmadı ya, yazıklar olsun!</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img45.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Pijama partisi</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img46.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Ama Dilek teyze cam şişenin çıkarttığı o cılız sessi duyduğu için alkolsüz olanından</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img47.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Gereksiz ve pis o insanın doğum gününden bir kare. (Camın rezilliğine hiçbir şey söylemek istemiyorum.)</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img48.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#Karakartal</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img49.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#Sınavdershanesindesongün</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img50.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">2020'nin yeni yıl kutlaması</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img51.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#Güzelliklerlegel2020</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img52.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#öğretmenimböğrncanlıdersvarmı?</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img53.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Tiktoku en aktif kullandığımız o günden</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img54.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Bir kahve ve kırk yıl hatrı</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img55.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Ne kırk yılı ömrüm feda olsun be...</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img56.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">🖤</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img57.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">16. yaş günüm</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img58.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Birlikte ilk Tekirdağ gidişimiz</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img59.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Annelerin sınav senesinde birbirimizde kalmamıza izin vermesi için yaptığımız ufak şovlar. (Leylada çok hırslı hazırlanıyor derslere...)</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img60.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Korana virüs ve derhane günlükleri</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img61.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#SınavDershanesi</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img62.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#SınavDershanesi</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img63.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#SınavDershanesi</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img64.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Buna da sınav dershanesi yazmayı çok isterdim ama bu Ayı Yogiler tarafından zorbalandığımız o lanet dershaneden.</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img65.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#DilekTeyzebugünbanadışarıçıkmakistiyoruzdiyekızdı</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img66.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#Ergenlik</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img67.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#sivilcelerimizşakamı?</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img68.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">Emir paşamızın doğumundan</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img69.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#Ablasınıngülü</span></div></div></div>
+      <div class="slide"><img class="slide-photo" src="image/img70.jpeg" onerror="this.style.display='none'"/><div class="slide-overlay"></div><div class="slide-inner"><div class="slide-caption-pill"><span class="cap-title">#SiyahiveBeyaz</span></div></div></div>
+      <button class="slide-arrow sa-l" onclick="changeSlide(-1)">&#8249;</button>
+      <button class="slide-arrow sa-r" onclick="changeSlide(1)">&#8250;</button>
+      <div class="slide-counter" id="slide-counter">1 / 70</div>
+    </div>
+    <div class="mem-text">
+      <span class="mem-eyebrow">Çocukluğumuzdan bu yana</span>
+      <h2>Her bir anımız<br/>hatırlanmaya <em>değer</em></h2>
+      <p>Her ne kadar bebekliğimizden bu yana beraber olduğumuzu söyleyen şehir efsaneleri olsa da henüz bir kanıtımız yok. Bu yüzden bende elimde olanlarla bugünümüzden geçmişimize bütün anılarımızı bir araya getirdim.</p>
+      <p>Ve fotoğraflara baktıkça daha iyi anladım ki biz birlikte büyümüşüz resmen. Zaman zaman aramıza kilometreler girsede, aynı evin sınıları içerisinde olmasakta hep birlikte olarak birbirimizin hayatlarında kalıcı bir iz bırakmışız. Ve galiba en güzeli de bu; her şeye rağmen yan yana olmamız, birbirimizi arkadaştan öte bir kalıba sokup kardeş diyebilmemiz. </p>
+      <div class="mem-quote">
+        <p>"İnsan susuzluktan ölecek olsa bile bir dostu olması içini serinletiyor."
+          <span class="attr">— Küçük Prens</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="traits">
+  <p class="traits-eyebrow">Yarattığım her dünyanın bir parçasısın<br/><em>Çünkü sanırım sen olmadan o kurgu dünyalarının da tadı çıkmazdı</em></p>
+  <h2>Sadace benim değil, onların da en yakın arkadaşısın</h2>
+  <div class="cards-grid reveal">
+    <div class="card">
+      <div class="card-img"><img src="NilAkan.jpg" alt="Nil Akan" onerror="this.style.display='none'" onload="this.classList.add('loaded');this.style.display='block'"/><div class="card-img-fallback cif1"><span class="fallback-icon">🌸</span></div></div>
+      <div class="card-body"><h3>İmaraniks Akademisi</h3><h3>Nil Akan</h3><p>YKS döneminde yazdığım karakterden birisi olmasından mı kaynaklı bilmiyorum ama bence Nil'in senden aldığı en belirgin özelliği çalışma hırsı. Nil yazdığım en çalışkan, en başarılı karakter ve ilham noktamda YKS döneminde tuvaletin duvarlarına bile asmış olduğun kimya notlarından geçiyor.</p></div>
+    </div>
+    <div class="card">
+      <div class="card-img"><img src="MügeAdal.png" alt="Müge Adal" onerror="this.style.display='none'" onload="this.classList.add('loaded');this.style.display='block'"/><div class="card-img-fallback cif2"><span class="fallback-icon">🌿</span></div></div>
+      <div class="card-body"><h3>Yalancılar ve Mumları</h3><h3>Müge Adal</h3><p>Müge ile en bariz ortak noktanız bence enerjiniz. Müge de aynı senin sadece gülümseyerek bile çevresindeki insanlara enerji saçabiliyor. Çok safe place bir karakter, aynı huzurlu dört duvar gibi. Yani aynı benim Niloyam gibi</p></div>
+    </div>
+    <div class="card">
+      <div class="card-img"><img src="sueda.png" alt="Sueda" onerror="this.style.display='none'" onload="this.classList.add('loaded');this.style.display='block'"/><div class="card-img-fallback cif3"><span class="fallback-icon">✨</span></div></div>
+      <div class="card-body"><h3>Kuzgun Sığınağı</h3><h3>Sueda</h3><p>Sueda aynı senin gibi gözü kara bir karakter. Konu arkadaşları, yani değer verdiği insanlarsa sınır tanımıyor. Arkadaşlarının üzerine titriyor, onlar için güvenli bir kalkan oluşturuyor.</p></div>
+    </div>
+    <div class="card">
+      <div class="card-img"><img src="MevsimArıkan.png" alt="Mevsim Arıkan" onerror="this.style.display='none'" onload="this.classList.add('loaded');this.style.display='block'"/><div class="card-img-fallback cif4"><span class="fallback-icon">💫</span></div></div>
+      <div class="card-body"><h3>İdam Ağacı</h3><h3>Mevsim Arıkan</h3><p>Mevsim için senden esinlendiğim en belirgin şey dostluğun. Kafamdaki Mevsim Arıkan o kadar sen ki; onun başrol kızım ile olan ilişkisi senin benimle olan ilişkin resmen birebir aynı.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="gifts">
+  <p class="gifts-eyebrow">Anılarımızdan oluşan videolarımız</p>
+  <h2>O günleri hatırlatan <em>iki küçük</em> hediye paketi</h2>
+  <p class="gifts-sub">Paketleri açalım ve o günlere küçük bir yolculuk yapalımm</p>
+  <div class="gifts-row reveal">
+    <!-- GIFT 1 -->
+    <div class="gift-package" id="gift-1">
+      <div class="gift-closed">
+        <span class="gift-number">No. 01</span>
+        <span class="gift-title-closed">İlk Hediye</span>
+        <button class="gift-open-btn" onclick="openGift('gift-1')">paketi aç</button>
+      </div>
+      <div class="gift-opened-panel">
+        <div class="gift-opened-header">
+          <span class="gift-opened-title">Lubbey Hatırası</span>
+          <span class="gift-opened-label">No. 01</span>
+        </div>
+        <!-- PASSWORD GATE -->
+        <div class="gift-pw-gate" id="pw-gate-1">
+          <span class="gift-pw-label">🔒 Bu hediye şifreyle korunuyor<br/>Şifreyi gir ve içeriği aç</span>
+          <div class="gift-pw-row">
+            <input class="gift-pw-input" id="pw-input-1" type="password" placeholder="şifre..." autocomplete="off"/>
+            <button class="gift-pw-btn" onclick="checkPassword()">gir</button>
+          </div>
+          <p class="gift-pw-error" id="pw-error-1">Yanlış şifre, tekrar dene 🌸</p>
+        </div>
+        <!-- VIDEO (hidden until correct password) -->
+        <div class="gift-video-wrap" id="pw-video-1" style="display:none;">
+          <video src="video1.mp4" controls playsinline></video>
+        </div>
+      </div>
+    </div>
+    <!-- GIFT 2 -->
+    <div class="gift-package" id="gift-2">
+      <div class="gift-closed">
+        <span class="gift-number">No. 02</span>
+        <span class="gift-title-closed">İkinci Hediye</span>
+        <button class="gift-open-btn" onclick="openGift('gift-2')">paketi aç</button>
+      </div>
+      <div class="gift-opened-panel">
+        <div class="gift-opened-header">
+          <span class="gift-opened-title">Bir hep biraz dingiringirindingiri kızıydık</span>
+          <span class="gift-opened-label">No. 02</span>
+        </div>
+        <div class="gift-video-wrap">
+          <video src="video2.mp4" controls playsinline></video>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="message">
+  <div class="msg-glow mg1"></div><div class="msg-glow mg2"></div><div class="msg-glow mg3"></div>
+  <p class="msg-eyebrow">Kalbimin derinliklerinden bir mesaj</p>
+  <h2 class="reveal">Biricik <em>arkadaşım</em><br/><span class="green-word"> Niloyam'a </span></h2>
+  <div class="msg-card reveal reveal-delay">
+    <p>
+      <strong>Bugün günlerden çokça sen 🌸</strong><br/><br/>
+      Çocukluğum, ergenliğim, gençliğim ve muhtememeln yaşlışığım. Bugün günlerden çokça sen...<br/><br/>
+      Yeni bir yaşa giriyprsun, bal kızım💛 Yeni güzel hatıralar biriktirebileceğimiz, mümkünse çokça gülüp dans edebileceğim ve her zorluğun üstesinden yine beraber kalkabileceğimiz yeni ve güzel bir yaşa🥹 <span class="pink">ve ben her zaman olduğun yerde, hemen yanında senin bir yaş daha alışını sabırsızlıkla bekliyorum.</span><br/><br/>
+      Doğum günün kutlu olsun, benim canımın en içi. İyi ki doğmuşsun, iyi ki yazdığım her dünyanın bir parçası, yaşadığım her anın en kıymetli destekçisi olmuşsun.<br/><br/>
+      <strong>Benim safe place'm</strong>  Seni çok ama çok seviyorum 💕
+    </p>
+  </div>
+  <div class="signature reveal">İçten sevgilerimle, Begüm(Yulaflı kahven)</div>
+  <button class="celebrate-btn" onclick="launchConfetti()">Konfetileri Patlat ✦</button>
+</section>
+
+<footer>🌸</footer>
+
+<script>
+  let cur=0;
+  const slides=document.querySelectorAll('.slide');
+  const counterEl=document.getElementById('slide-counter');
+  let timer;
+  function goTo(n){slides[cur].classList.remove('active');cur=(n+slides.length)%slides.length;slides[cur].classList.add('active');counterEl.textContent=(cur+1)+' / '+slides.length;clearInterval(timer);timer=setInterval(()=>goTo(cur+1),4200);}
+  function changeSlide(d){goTo(cur+d);}
+  timer=setInterval(()=>goTo(cur+1),4200);
+  const canvas=document.getElementById('confetti-canvas');
+  document.querySelectorAll('.card-img img,.slide-photo').forEach(img=>{
+    if(img.src&&img.naturalWidth>0){img.classList.add('loaded');img.style.display='block';const fb=img.parentElement.querySelector('.card-img-fallback,.slide-fallback');if(fb)fb.style.display='none';}
+    img.addEventListener('load',()=>{img.classList.add('loaded');img.style.display='block';const fb=img.parentElement.querySelector('.card-img-fallback,.slide-fallback');if(fb)fb.style.display='none';});
+    img.addEventListener('error',()=>{img.style.display='none';});
+  });
+  function openGift(id){const pkg=document.getElementById(id);if(pkg.classList.contains('opened'))return;pkg.classList.add('opened');if(id!=='gift-1'){const video=pkg.querySelector('video');if(video){video.play().catch(()=>{});}}launchConfettiSmall();}
+  function checkPassword(){
+    const input=document.getElementById('pw-input-1');
+    const gate=document.getElementById('pw-gate-1');
+    const videoWrap=document.getElementById('pw-video-1');
+    const errEl=document.getElementById('pw-error-1');
+    if(input.value==='Manitasal'){
+      gate.classList.add('unlocked');
+      videoWrap.style.display='';
+      const video=videoWrap.querySelector('video');
+      if(video){video.play().catch(()=>{});}
+      launchConfettiSmall();
+    } else {
+      input.classList.add('error');
+      errEl.classList.add('visible');
+      setTimeout(()=>input.classList.remove('error'),400);
+      input.value='';
+    }
+  }
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&document.activeElement===document.getElementById('pw-input-1'))checkPassword();
+    if(e.key==='ArrowLeft')changeSlide(-1);
+    if(e.key==='ArrowRight')changeSlide(1);
+  });
+  const ctx=canvas.getContext('2d');
+  let pieces=[],running=false;
+  function resize(){canvas.width=innerWidth;canvas.height=innerHeight;}
+  window.addEventListener('resize',resize);resize();
+  function spawnPieces(count){const colors=['#F297A0','#F9D0CE','#B6BB79','#F3EBD8','#ffffff','#e07880','#d4d899'];return Array.from({length:count},()=>({x:Math.random()*canvas.width,y:-20,w:6+Math.random()*8,h:3+Math.random()*6,color:colors[Math.floor(Math.random()*colors.length)],vx:(Math.random()-.5)*3.5,vy:1.8+Math.random()*3.5,rot:Math.random()*360,rotV:(Math.random()-.5)*5,life:1}));}
+  function launchConfetti(){pieces=[...pieces,...spawnPieces(240)];if(!running){running=true;animateC();}}
+  function launchConfettiSmall(){pieces=[...pieces,...spawnPieces(80)];if(!running){running=true;animateC();}}
+  function animateC(){ctx.clearRect(0,0,canvas.width,canvas.height);pieces=pieces.filter(p=>p.life>0&&p.y<canvas.height+30);pieces.forEach(p=>{ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);ctx.globalAlpha=p.life;ctx.fillStyle=p.color;ctx.beginPath();ctx.ellipse(0,0,p.w/2,p.h/2,0,0,Math.PI*2);ctx.fill();ctx.restore();p.x+=p.vx;p.y+=p.vy;p.vy+=0.06;p.rot+=p.rotV;if(p.y>canvas.height*.7)p.life-=0.012;});if(pieces.length){requestAnimationFrame(animateC);}else{running=false;ctx.clearRect(0,0,canvas.width,canvas.height);}}
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
